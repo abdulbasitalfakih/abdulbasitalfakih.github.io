@@ -1,177 +1,229 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TautKarya.id — Digital Web Studio by Abdul Basit Al Fakih</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
 
-  <!-- ===================================================================== -->
-  <!-- KONFIGURASI UTAMA (UBAH DATA DI BAWAH INI SAJA JIKA INGIN MENGEDIT)    -->
-  <!-- ===================================================================== -->
-  <script>
-    const CONFIG = {
-      namaUsaha: "TautKarya.id",
-      tagline: "Digital Web Studio • Solusi Tautan Web Praktis & Elegan",
-      pemilik: "Abdul Basit Al Fakih",
-      kelasJurusan: "XII TJKT",
-      whatsappNomor: "6285771082319",      // Format 628... tanpa tanda + atau spasi
-      whatsappTampil: "0857-7108-2319",
-      tiktokUsername: "@abdulbasitalpakih",
-      tiktokUrl: "https://tiktok.com",
-      alamat: "Kp. Belendung, Desa Banjarsari, Kec. Ciawi, Kab. Bogor, Jawa Barat",
-      mapsUrl: "https://google.com",
-      paketHarga: [
-        {
-          nama: "Digital Business Card",
-          harga: "Rp50.000",
-          ket: "Sekali bayar • Aktif selamanya",
-          fitur: ["Tombol Simpan Kontak (.vcf)", "Tautan WA, TikTok, IG & Maps", "Gratis QR Code Siap Cetak", "Revisi konten 2x"]
-        },
-        {
-          nama: "Undangan Digital Web",
-          harga: "Rp85.000",
-          ket: "Paling Laris • Pengerjaan 1–2 Hari",
-          populer: true,
-          fitur: ["Nama Tamu Tanpa Batas", "Musik Latar & Hitung Mundur", "Buku Tamu & Konfirmasi RSVP", "Navigasi Google Maps Lokasi"]
-        },
-        {
-          nama: "Landing Page UMKM",
-          harga: "Rp120.000",
-          ket: "Cocok untuk Katalog & Promosi",
-          fitur: ["Desain Responsif Mobile & Laptop", "Katalog Foto & Daftar Harga", "Tombol Order Langsung ke WA", "Gratis Domain Publik / Subdomain"]
-        }
-      ]
-    };
-  </script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 glass border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center shadow-sm">TK</div>
-        <div>
-          <span id="navBrand" class="font-extrabold text-lg text-slate-900 tracking-tight">TautKarya.id</span>
-          <span class="block text-[10px] font-semibold text-blue-600 uppercase tracking-wider">Prototipe MVP • PjBL XII TJKT</span>
-        </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="#demo" class="hover:text-blue-600 transition">Coba Demo</a>
-        <a href="#paket" class="hover:text-blue-600 transition">Daftar Paket</a>
-        <a href="#testing" class="hover:text-blue-600 transition">Form Testing Penguji</a>
-      </nav>
-      <a href="#testing" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm transition">
-        Isi Hasil Testing
-      </a>
-    </div>
-  </header>
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-14 sm:py-20 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold px-3.5 py-1 rounded-full mb-4">
-        Proyek Akhir Individu (PjBL) • Design Thinking SMK
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-        Satu Tautan Digital untuk <span class="text-blue-400">Identitas, Acara & Bisnis</span> Anda
-      </h1>
-      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-        Jasa pembuatan <strong>Digital Business Card</strong>, <strong>Undangan Digital Interaktif</strong>, dan <strong>Landing Page UMKM</strong> yang cepat diakses lewat ponsel tanpa perlu install aplikasi.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="#demo" class="bg-blue-500 hover:bg-blue-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-sm shadow-lg transition">
-          Uji Coba 3 Fitur Demo
-        </a>
-        <a href="#testing" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
-          Kirim Penilaian Penguji
-        </a>
-      </div>
-    </div>
-  </section>
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn-nav {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff; font-weight: 700; font-size: 13px;
+      padding: 9px 18px; border-radius: 99px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: transform 0.2s;
+    }
+    .btn-nav:hover { transform: translateY(-1px); }
 
-  <!-- INTERACTIVE DEMO TABS -->
-  <section id="demo" class="max-w-4xl mx-auto px-4 py-12">
-    <div class="text-center mb-8">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Simulasi Prototipe Interaktif</h2>
-      <p class="text-slate-500 text-sm mt-1">Pilih tab di bawah untuk menguji langsung ketiga layanan utama TautKarya.id</p>
-    </div>
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 72px 20px 64px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.15), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800; line-height: 1.18; letter-spacing: -0.8px;
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-muted); font-size: 16px; max-width: 620px; margin: 0 auto 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #0284c7);
+      color: #fff; font-weight: 700; font-size: 14px;
+      padding: 13px 26px; border-radius: 12px; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(59, 130, 246, 0.5); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #fff; font-weight: 600; font-size: 14px;
+      padding: 13px 26px; border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
 
-    <!-- TAB BUTTONS -->
-    <div class="grid grid-cols-3 gap-2 bg-slate-200/80 p-1.5 rounded-2xl mb-6">
-      <button onclick="switchTab('card')" id="btn-card" class="tab-btn bg-white text-blue-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow-sm transition">
-        1. Kartu Bisnis
-      </button>
-      <button onclick="switchTab('invite')" id="btn-invite" class="tab-btn text-slate-600 hover:text-slate-900 font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
-        2. Undangan Web
-      </button>
-      <button onclick="switchTab('umkm')" id="btn-umkm" class="tab-btn text-slate-600 hover:text-slate-900 font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
-        3. Landing Page
-      </button>
-    </div>
+    /* SECTION COMMON */
+    .section { max-width: 1040px; margin: 0 auto; padding: 64px 20px; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .section-head p { color: var(--text-muted); font-size: 14px; }
 
-    <!-- TAB 1: DIGITAL BUSINESS CARD -->
-    <div id="tab-card" class="tab-content bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
-      <div class="max-w-md mx-auto bg-gradient-to-b from-blue-600 to-indigo-700 rounded-3xl p-6 text-white shadow-xl">
-        <div class="flex items-center gap-4 mb-5">
-          <div class="w-16 h-16 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-2xl font-extrabold">
-            AB
-          </div>
-          <div>
-            <span class="text-[11px] uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">Founder & Web Developer</span>
-            <h3 id="cardOwner" class="text-xl font-extrabold mt-1">Abdul Basit Al Fakih</h3>
-            <p class="text-blue-100 text-xs">TautKarya.id • Kelas XII TJKT</p>
-          </div>
-        </div>
-        <p id="cardAddress" class="text-xs text-blue-100 bg-black/15 rounded-xl p-3 mb-5 leading-relaxed">
-          📍 Kp. Belendung, Desa Banjarsari, Kec. Ciawi, Kab. Bogor, Jawa Barat
-        </p>
-        <div class="space-y-2.5 text-sm font-bold">
-          <button onclick="downloadVCard()" class="w-full bg-white text-blue-700 hover:bg-blue-50 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
-            <span>📇</span> Simpan Kontak Otomatis (.vcf)
-          </button>
-          <a id="cardWaLink" href="#" target="_blank" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white py-3 rounded-xl flex items-center justify-center gap-2 transition">
-            <span>💬</span> Chat WhatsApp (<span id="cardWaText">0857-7108-2319</span>)
-          </a>
-          <div class="grid grid-cols-2 gap-2.5">
-            <a id="cardTiktokLink" href="#" target="_blank" class="bg-white/15 hover:bg-white/25 py-2.5 rounded-xl text-center text-xs transition">
-              🎵 TikTok
-            </a>
-            <a id="cardMapsLink" href="#" target="_blank" class="bg-white/15 hover:bg-white/25 py-2.5 rounded-xl text-center text-xs transition">
-              🗺️ Lokasi Maps
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    /* TABS */
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--surface); padding: 6px; border-radius: 16px;
+      border: 1px solid var(--border); max-width: 640px; margin: 0 auto 28px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      font-weight: 700; font-size: 13px; padding: 12px 10px;
+      border-radius: 11px; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
 
-    <!-- TAB 2: UNDANGAN DIGITAL INTERAKTIF -->
-    <div id="tab-invite" class="tab-content hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
-      <div class="max-w-lg mx-auto border border-amber-200 bg-amber-50/50 rounded-3xl p-6 text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Simulasi Undangan Digital</span>
-        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Syukuran & Walimatul Ursy</h3>
-        <p class="text-xs text-slate-500 mt-1">Minggu, 20 Desember 2026 • Gedung Serbaguna Ciawi, Bogor</p>
+    .demo-panel { display: none; animation: fadeIn 0.3s ease; }
+    .demo-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        <!-- COUNTDOWN SIMULASI -->
-        <div class="grid grid-cols-4 gap-2 my-5">
-          <div class="bg-white border border-amber-200 rounded-xl py-2.5">
-            <span class="block text-lg font-extrabold text-amber-700">12</span>
-            <span class="text-[10px] text-slate-500 font-semibold">Hari</span>
-          </div>
-          <div class="bg-white border border-amber-200 rounded-xl py-2.5">
-            <span class="block text-lg font-extrabold text-amber-700">08</span>
-            <span class="text-[10px] text-slate-500 font-semibold">Jam</span>
-          </div>
-          <div class="bg-white border border-amber-200 rounded-xl py-2.5">
-            <span class="block text-lg font-extrabold text-amber-700">45</span>
-            <span class="text-[10px] text-slate-500 font-semibold">Menit</span>
-          </div>
-          <div class="bg-white border border-amber-200 rounded-xl py-2.5">
+    /* DEMO 1: DIGITAL BUSINESS CARD */
+    .vcard-box {
+      max-width: 420px; margin: 0 auto;
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 26px; padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .vcard-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .avatar {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .badge-role {
+      display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      padding: 3px 10px; border-radius: 99px; margin-bottom: 4px;
+    }
+    .vcard-name { font-size: 20px; font-weight: 800; }
+    .vcard-meta { font-size: 13px; color: var(--text-muted); }
+    .vcard-address {
+      background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 14px; font-size: 12.5px;
+      color: #cbd5e1; margin-bottom: 20px;
+    }
+    .vcard-btns { display: flex; flex-direction: column; gap: 10px; }
+    .btn-vcf {
+      background: #fff; color: #0f172a; font-weight: 800; font-size: 14px;
+      padding: 13px; border-radius: 13px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-wa {
+      background: var(--emerald); color: #fff; font-weight: 700; font-size: 14px;
+      padding: 13px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .vcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-sub {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+      padding: 11px; border-radius: 12px; text-align: center; font-size: 13px; font-weight: 700;
+    }
+
+    /* DEMO 2: UNDANGAN DIGITAL */
+    .invite-box {
+      max-width: 500px; margin: 0 auto;
+      background: linear-gradient(180deg, #1c1917 0%, #0f172a 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 26px; padding: 28px; text-align: center;
+    }
+    .invite-tag { color: var(--amber); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .invite-title { font-size: 24px; font-weight: 800; margin: 6px 0; }
+    .invite-date { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .cd-item { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25); padding: 10px 6px; border-radius: 14px; }
+    .cd-num { font-size: 20px; font-weight: 800; color: var(--amber); display: block; }
+    .cd-lbl { font-size: 11px; color: var(--text-muted); }
+    .rsvp-card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; text-align: left;
+    }
+    .rsvp-card h4 { font-size: 14px; margin-bottom: 12px; color: #f8fafc; }
+    .input-dark {
+      width: 100%; background: #070b14; border: 1px solid var(--border);
+      color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 10px;
+    }
+    .rsvp-list { margin-top: 14px; max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .rsvp-msg { background: rgba(255, 255, 255, 0.04); padding: 10px 12px; border-radius: 10px; font-size: 12px; }
+    .rsvp-msg strong { color: var(--amber); }
+
+    /* DEMO 3: LANDING PAGE UMKM */
+    .umkm-box {
+      max-width: 640px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 26px; padding: 26px;
+    }
+    .umkm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .status-open { background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .prod-card { background: #070b14; border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
